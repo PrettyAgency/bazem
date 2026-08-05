@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet data-dc-atomics>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<meta name="ext-resource-dependency" content="uploads/bazem-forest-ridge.png">
+<style>
+body{margin:0;background:#F7F4EE;font-family:Archivo,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:#221F1A}
+a:hover{color:#A9613C}
+</style>
+</helmet>
+<template id="__bundler_thumbnail">
+<svg viewBox="0 0 80 56" xmlns="http://www.w3.org/2000/svg">
+<rect width="80" height="56" fill="#221F1A"></rect>
+<text x="40" y="35" font-family="Georgia, serif" font-size="26" fill="#F7F4EE" text-anchor="middle" letter-spacing="2">B</text>
+</svg>
+</template>
+<div style="min-height:100vh;background:#F7F4EE">
+
+<header style="position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:22px 48px;background:rgba(10,9,7,0.45);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)">
+<div style="font-family:'Instrument Serif',serif;font-size:22px;letter-spacing:0.18em;color:#F7F4EE">BAZEM</div>
+<nav style="display:flex;align-items:center;gap:36px">
+<a href="home.dc.html" style-hover="color:#F7F4EE" style="font-family:Archivo,sans-serif;font-size:13px;letter-spacing:.04em;color:rgba(247,244,238,.7);text-decoration:none">Home</a>
+<a href="about.dc.html" style-hover="color:#F7F4EE" style="font-family:Archivo,sans-serif;font-size:13px;letter-spacing:.04em;color:rgba(247,244,238,.7);text-decoration:none">About</a>
+<a href="projects.dc.html" style="font-family:Archivo,sans-serif;font-size:13px;letter-spacing:.04em;color:#F7F4EE;text-decoration:none;border-bottom:1px solid #F7F4EE;padding-bottom:2px">Projects</a>
+<a href="news.dc.html" style-hover="color:#F7F4EE" style="font-family:Archivo,sans-serif;font-size:13px;letter-spacing:.04em;color:rgba(247,244,238,.7);text-decoration:none">News</a>
+<a href="contact.dc.html" style-hover="color:#F7F4EE" style="font-family:Archivo,sans-serif;font-size:13px;letter-spacing:.04em;color:rgba(247,244,238,.7);text-decoration:none">Contact</a>
+</nav>
+<a href="contact.dc.html" style-hover="background:rgba(247,244,238,.12)" style="font-family:Archivo,sans-serif;font-size:13px;letter-spacing:.04em;color:#F7F4EE;background:transparent;border:1px solid rgba(247,244,238,.6);padding:10px 22px;text-decoration:none;transition:background .25s ease">Enquire</a>
+</header>
+
+<section style="position:relative;height:420px;overflow:hidden;background:#14120E">
+<img src="uploads/bazem-projects-bg-image-v2.png" style="position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover"></img>
+<div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,18,14,0.1) 0%,rgba(20,18,14,0.65) 100%)"></div>
+<div style="position:absolute;left:48px;bottom:56px">
+<div style="font-family:Archivo,sans-serif;font-size:12px;letter-spacing:.22em;color:rgba(247,244,238,.8);text-transform:uppercase;margin-bottom:16px">Projects</div>
+<div style="font-family:'Instrument Serif',serif;font-size:64px;line-height:1.05;color:#F7F4EE">Current &amp; completed communities.</div>
+</div>
+</section>
+
+<section style="padding:80px 48px 140px;max-width:1360px;margin:0 auto">
+<div style="display:flex;gap:8px;margin-bottom:48px">
+<button onClick="{{ setFilterAll }}" style="{{ filterAllStyle }}">All</button>
+<button onClick="{{ setFilterCurrent }}" style="{{ filterCurrentStyle }}">Current</button>
+<button onClick="{{ setFilterCompleted }}" style="{{ filterCompletedStyle }}">Completed</button>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(380px,1fr));gap:32px">
+<sc-for list="{{ filteredProjects }}" as="p" hint-placeholder-count="5">
+<div onMouseEnter="{{ p.onEnter }}" onMouseLeave="{{ p.onLeave }}" style="position:relative;height:460px;overflow:hidden;background:#E7E1D6;cursor:pointer">
+<sc-if value="{{ p.hasImg }}" hint-placeholder-val="{{ true }}">
+<img src="{{ p.img }}" style="{{ p.imgStyle }}"></img>
+</sc-if>
+<sc-if value="{{ p.noImg }}" hint-placeholder-val="{{ false }}">
+<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:#E7E1D6">
+<div style="font-family:Archivo,sans-serif;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#8C8577">Photography To Follow</div>
+</div>
+</sc-if>
+<div style="position:absolute;top:20px;left:20px;font-family:Archivo,sans-serif;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#221F1A;background:rgba(247,244,238,.9);padding:6px 12px;white-space:nowrap">{{ p.tag }}</div>
+<div style="position:absolute;left:0;right:0;bottom:0;padding:26px;background:linear-gradient(180deg,rgba(20,18,14,0) 0%,rgba(20,18,14,.84) 100%)">
+<div style="font-family:'Instrument Serif',serif;font-size:28px;color:#F7F4EE">{{ p.name }}</div>
+<div style="font-family:Archivo,sans-serif;font-size:13px;color:rgba(247,244,238,.75);margin-top:4px">{{ p.location }}</div>
+<div style="{{ p.overlayStyle }}"><div style="font-family:Archivo,sans-serif;font-size:13px;line-height:1.6;color:rgba(247,244,238,.85);margin-top:14px;max-width:320px">{{ p.desc }}</div></div>
+</div>
+</div>
+</sc-for>
+</div>
+</section>
+
+<footer style="padding:56px 48px 32px;background:#14120E">
+<div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:24px">
+<div style="font-family:'Instrument Serif',serif;font-size:22px;letter-spacing:.16em;color:#F7F4EE">BAZEM</div>
+<div style="font-family:Archivo,sans-serif;font-size:13px;line-height:1.6;color:rgba(247,244,238,.65);text-align:right">119 Willoughby Road, Crows Nest NSW 2065 · (02) 9956 3818 · info@bazem.com.au</div>
+</div>
+<div style="border-top:1px solid rgba(247,244,238,.12);margin-top:32px;padding-top:20px;font-family:Archivo,sans-serif;font-size:12px;color:rgba(247,244,238,.4)">© 2026 Bazem Pty Ltd. Live By Design.</div>
+</footer>
+
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { filter: 'all', hover: null };
+
+  projects = [
+    { id: 'forest-ridge', name: 'Forest Ridge', location: 'Forest Hill, VIC', status: 'current', tag: 'Now Selling', desc: 'Townhouses and apartments arranged around a private rooftop garden and communal terrace.', img: 'uploads/bazem-forest-ridge.png', hasImg: true, noImg: false },
+    { id: 'karinya', name: 'Karinya Warriewood', location: 'Warriewood, NSW', status: 'current', tag: 'Now Selling', desc: 'A limited release of dual occupancies, moments from the coast.', img: 'uploads/karinya-project-image.jpg', hasImg: true, noImg: false },
+    { id: 'st-columbans', name: 'St Columbans', location: 'Turramurra, NSW', status: 'completed', tag: 'Sold Out', desc: 'An exclusive enclave of architect-designed homes on large lifestyle lots.', img: 'uploads/bazem-new-st-columbans-image.png', hasImg: true, noImg: false },
+    { id: 'piccolo', name: 'Piccolo on Park', location: 'Narrabeen, NSW', status: 'completed', tag: 'Sold Out', desc: 'Full-floor beachside apartments in the heart of Narrabeen.', img: null, hasImg: false, noImg: true },
+    { id: 'glengarry', name: 'Glengarry', location: 'Turramurra, NSW', status: 'completed', tag: 'Sold Out', desc: 'A sophisticated, family-friendly enclave bordering Ku-ring-gai Chase.', img: null, hasImg: false, noImg: true },
+    { id: 'max-apartments', name: 'Max Apartments', location: 'Forest Hill, VIC', status: 'completed', tag: 'Sold Out', desc: 'Boutique apartment living, delivered in partnership with SJB Architects.', img: null, hasImg: false, noImg: true },
+  ];
+
+  tabStyle(isActive) {
+    return {
+      fontFamily: 'Archivo, sans-serif', fontSize: '12px', letterSpacing: '.06em', textTransform: 'uppercase',
+      padding: '10px 18px', border: '1px solid ' + (isActive ? '#221F1A' : 'rgba(34,31,26,.25)'),
+      background: isActive ? '#221F1A' : 'transparent', color: isActive ? '#F7F4EE' : '#221F1A',
+      cursor: 'pointer', transition: 'all .25s ease',
+    };
+  }
+
+  renderVals() {
+    const base = this.state.filter === 'all' ? this.projects : this.projects.filter((p) => p.status === this.state.filter);
+    const filteredProjects = base.map((p) => ({
+      ...p,
+      imgStyle: { transform: this.state.hover === p.id ? 'scale(1.06)' : 'scale(1)', transition: 'transform .7s cubic-bezier(.2,.7,.2,1)', width: '100%', height: '100%', objectFit: 'cover', display: 'block' },
+      overlayStyle: { opacity: this.state.hover === p.id ? 1 : 0, transform: this.state.hover === p.id ? 'translateY(0)' : 'translateY(10px)', transition: 'opacity .35s ease, transform .35s ease' },
+      onEnter: () => this.setState({ hover: p.id }),
+      onLeave: () => this.setState({ hover: null }),
+    }));
+    return {
+      filteredProjects,
+      filterAllStyle: this.tabStyle(this.state.filter === 'all'),
+      filterCurrentStyle: this.tabStyle(this.state.filter === 'current'),
+      filterCompletedStyle: this.tabStyle(this.state.filter === 'completed'),
+      setFilterAll: () => this.setState({ filter: 'all' }),
+      setFilterCurrent: () => this.setState({ filter: 'current' }),
+      setFilterCompleted: () => this.setState({ filter: 'completed' }),
+    };
+  }
+}
+</script>
+</body>
+</html>

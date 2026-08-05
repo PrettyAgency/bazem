@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet data-dc-atomics>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#14120E;font-family:Archivo,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:#221F1A}
+a:hover{color:#A9613C}
+</style>
+</helmet>
+<template id="__bundler_thumbnail">
+<svg viewBox="0 0 80 56" xmlns="http://www.w3.org/2000/svg">
+<rect width="80" height="56" fill="#221F1A"></rect>
+<text x="40" y="35" font-family="Georgia, serif" font-size="26" fill="#F7F4EE" text-anchor="middle" letter-spacing="2">B</text>
+</svg>
+</template>
+<div style="height:100vh;overflow:hidden;position:relative;background:#14120E">
+
+<header style="{{ headerStyle }}">
+<div style="font-family:'Instrument Serif',serif;font-size:22px;letter-spacing:0.18em;color:#F7F4EE">BAZEM</div>
+<nav style="{{ navStyle }}">
+<a href="home.dc.html" style="font-family:Archivo,sans-serif;font-size:13px;letter-spacing:.04em;color:#F7F4EE;text-decoration:none;border-bottom:1px solid #F7F4EE;padding-bottom:2px">Home</a>
+<a href="about.dc.html" style-hover="color:#F7F4EE" style="font-family:Archivo,sans-serif;font-size:13px;letter-spacing:.04em;color:rgba(247,244,238,.7);text-decoration:none">About</a>
+<a href="projects.dc.html" style-hover="color:#F7F4EE" style="font-family:Archivo,sans-serif;font-size:13px;letter-spacing:.04em;color:rgba(247,244,238,.7);text-decoration:none">Projects</a>
+<a href="news.dc.html" style-hover="color:#F7F4EE" style="font-family:Archivo,sans-serif;font-size:13px;letter-spacing:.04em;color:rgba(247,244,238,.7);text-decoration:none">News</a>
+<a href="contact.dc.html" style-hover="color:#F7F4EE" style="font-family:Archivo,sans-serif;font-size:13px;letter-spacing:.04em;color:rgba(247,244,238,.7);text-decoration:none">Contact</a>
+</nav>
+<a href="contact.dc.html" style-hover="background:rgba(247,244,238,.12)" style="{{ enquireBtnStyle }}">Enquire</a>
+<button onClick="{{ toggleMenu }}" style="{{ hamburgerStyle }}" aria-label="Menu">
+<div style="{{ hamburgerLine1Style }}"></div>
+<div style="{{ hamburgerLine2Style }}"></div>
+<div style="{{ hamburgerLine3Style }}"></div>
+</button>
+</header>
+
+<div style="{{ mobileMenuStyle }}">
+<div style="{{ menuTopRowStyle }}">
+<div style="font-family:'Instrument Serif',serif;font-size:20px;letter-spacing:0.18em;color:#F7F4EE">BAZEM</div>
+<button onClick="{{ toggleMenu }}" style="background:none;border:1px solid rgba(247,244,238,.3);border-radius:50%;width:38px;height:38px;color:#F7F4EE;font-size:20px;line-height:1;cursor:pointer" aria-label="Close menu">×</button>
+</div>
+<nav style="{{ menuNavStyle }}">
+<a href="home.dc.html" style="{{ menuLink0Style }}"><span style="{{ menuNumStyle }}">01</span>Home</a>
+<a href="about.dc.html" style="{{ menuLink1Style }}"><span style="{{ menuNumStyle }}">02</span>About</a>
+<a href="projects.dc.html" style="{{ menuLink2Style }}"><span style="{{ menuNumStyle }}">03</span>Projects</a>
+<a href="news.dc.html" style="{{ menuLink3Style }}"><span style="{{ menuNumStyle }}">04</span>News</a>
+<a href="contact.dc.html" style="{{ menuLink4Style }}"><span style="{{ menuNumStyle }}">05</span>Contact</a>
+</nav>
+<div style="{{ menuFooterStyle }}">119 Willoughby Road, Crows Nest NSW · (02) 9956 3818</div>
+</div>
+
+<section style="position:relative;height:100%;overflow:hidden;background:#14120E">
+<video ref="{{ setTrimVideo }}" autoPlay="true" muted="true" loop="true" playsInline="true" poster="uploads/hero-forestridge.jpg" style="position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover">
+<source src="uploads/forest-ridge-edited-v2.mp4" type="video/mp4"></source>
+</video>
+<div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,18,14,0.12) 0%,rgba(20,18,14,0.6) 100%)"></div>
+<div style="{{ heroTextWrapStyle }}">
+<div style="{{ heroKickerStyle }}">Bazem — Property Developers</div>
+<div style="{{ heroTitleStyle }}">Live By Design</div>
+<div style="{{ heroBodyStyle }}">For over 45 years, Bazem has created homes and communities in Sydney and Melbourne, shaped by architecture, craft and a quiet sense of place.</div>
+<a href="projects.dc.html" style-hover="opacity:0.85" style="{{ heroBtnStyle }}">View Our Projects</a>
+</div>
+</section>
+
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { isMobile: false, menuOpen: false };
+
+  componentDidMount() {
+    this.checkSize();
+    window.addEventListener('resize', this.checkSize);
+  }
+  componentWillUnmount() {
+    window.removeEventListener('resize', this.checkSize);
+  }
+  checkSize = () => {
+    const isMobile = window.innerWidth <= 768;
+    if (isMobile !== this.state.isMobile) this.setState({ isMobile });
+  };
+  toggleMenu = () => this.setState((s) => ({ menuOpen: !s.menuOpen }));
+
+  videoTrimStart = 0;
+  setTrimVideo = (node) => {
+    if (!node || node === this.trimVideoEl) return;
+    this.trimVideoEl = node;
+    const enforce = () => { if (node.currentTime < this.videoTrimStart) node.currentTime = this.videoTrimStart; };
+    node.addEventListener('loadedmetadata', enforce);
+    node.addEventListener('timeupdate', enforce);
+    enforce();
+  };
+
+  menuLinkStyle(i) {
+    const open = this.state.menuOpen;
+    return {
+      display: 'flex', alignItems: 'baseline', padding: '14px 0', borderBottom: i < 4 ? '1px solid rgba(247,244,238,.1)' : 'none',
+      fontFamily: "'Instrument Serif', serif", fontSize: '36px', color: i === 0 ? '#F7F4EE' : 'rgba(247,244,238,.8)', textDecoration: 'none',
+      opacity: open ? 1 : 0, transform: open ? 'translateX(0)' : 'translateX(16px)',
+      transition: `opacity .4s ease ${0.06 * i}s, transform .4s ease ${0.06 * i}s`,
+    };
+  }
+
+  renderVals() {
+    const m = this.state.isMobile;
+    return {
+      headerStyle: { position: 'absolute', top: 0, left: 0, right: 0, zIndex: 50, display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: m ? '18px 20px' : '22px 48px', background: 'rgba(10,9,7,0.45)', backdropFilter: 'blur(14px)', WebkitBackdropFilter: 'blur(14px)' },
+      navStyle: { display: m ? 'none' : 'flex', alignItems: 'center', gap: '36px' },
+      enquireBtnStyle: { display: m ? 'none' : 'inline-block', fontFamily: 'Archivo, sans-serif', fontSize: '13px', letterSpacing: '.04em', color: '#F7F4EE', background: 'transparent', border: '1px solid rgba(247,244,238,.6)', padding: '10px 22px', textDecoration: 'none', transition: 'background .25s ease' },
+      hamburgerStyle: { display: m ? 'flex' : 'none', flexDirection: 'column', justifyContent: 'center', gap: '6px', width: '38px', height: '38px', background: 'none', border: 'none', padding: '8px', cursor: 'pointer' },
+      hamburgerLine1Style: { width: '22px', height: '2px', background: '#F7F4EE', transition: 'transform .3s ease, opacity .3s ease', transform: this.state.menuOpen ? 'translateY(8px) rotate(45deg)' : 'none' },
+      hamburgerLine2Style: { width: '22px', height: '2px', background: '#F7F4EE', transition: 'opacity .2s ease', opacity: this.state.menuOpen ? 0 : 1 },
+      hamburgerLine3Style: { width: '22px', height: '2px', background: '#F7F4EE', transition: 'transform .3s ease, opacity .3s ease', transform: this.state.menuOpen ? 'translateY(-8px) rotate(-45deg)' : 'none' },
+      mobileMenuStyle: { position: 'fixed', inset: 0, zIndex: 100, background: 'linear-gradient(160deg,#181510,#0E0C09)', display: 'flex', flexDirection: 'column', padding: '24px 28px 40px', opacity: this.state.menuOpen ? 1 : 0, visibility: this.state.menuOpen ? 'visible' : 'hidden', transition: 'opacity .4s ease' },
+      menuTopRowStyle: { display: 'flex', alignItems: 'center', justifyContent: 'space-between' },
+      menuNavStyle: { flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: '4px' },
+      menuNumStyle: { fontFamily: 'Archivo, sans-serif', fontSize: '13px', color: 'rgba(247,244,238,.4)', marginRight: '16px', letterSpacing: '.06em' },
+      menuFooterStyle: { fontFamily: 'Archivo, sans-serif', fontSize: '12px', color: 'rgba(247,244,238,.4)', letterSpacing: '.04em', opacity: this.state.menuOpen ? 1 : 0, transition: 'opacity .5s ease .3s' },
+      menuLink0Style: this.menuLinkStyle(0),
+      menuLink1Style: this.menuLinkStyle(1),
+      menuLink2Style: this.menuLinkStyle(2),
+      menuLink3Style: this.menuLinkStyle(3),
+      menuLink4Style: this.menuLinkStyle(4),
+
+      heroTextWrapStyle: { position: 'absolute', left: m ? '20px' : '48px', right: m ? '20px' : 'auto', bottom: m ? '40px' : '72px', maxWidth: m ? 'none' : '640px' },
+      heroKickerStyle: { fontFamily: 'Archivo, sans-serif', fontSize: '11px', letterSpacing: '.18em', color: 'rgba(247,244,238,.8)', textTransform: 'uppercase', marginBottom: m ? '12px' : '18px' },
+      heroTitleStyle: { fontFamily: "'Instrument Serif', serif", fontSize: m ? '46px' : '88px', lineHeight: 1.05, color: '#F7F4EE', marginBottom: m ? '14px' : '22px' },
+      heroBodyStyle: { fontFamily: 'Archivo, sans-serif', fontSize: m ? '15px' : '17px', lineHeight: 1.6, color: 'rgba(247,244,238,.88)', maxWidth: m ? 'none' : '520px', marginBottom: m ? '22px' : '32px' },
+      heroBtnStyle: { display: 'inline-block', fontFamily: 'Archivo, sans-serif', fontSize: '13px', letterSpacing: '.04em', color: '#221F1A', background: '#F7F4EE', padding: '14px 26px', textDecoration: 'none' },
+
+      setTrimVideo: this.setTrimVideo,
+      toggleMenu: this.toggleMenu,
+    };
+  }
+}
+</script>
+</body>
+</html>
